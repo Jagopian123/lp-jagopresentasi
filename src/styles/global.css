@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #FF6B35;
+  --color-dark: #1A1A1A;
+  --color-brand-dark: #e55a24;
+  --color-brand-light: #ff8559;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: #1A1A1A;
+    background: #ffffff;
+    margin: 0;
+    width: 100%;
+  }
+}
+
+/* Fade-in animation */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Delay variants */
+.fade-delay-1 { transition-delay: 0.1s; }
+.fade-delay-2 { transition-delay: 0.2s; }
+.fade-delay-3 { transition-delay: 0.3s; }
+.fade-delay-4 { transition-delay: 0.4s; }
+
+/* ============================================================
+   Countdown Timer Animations
+   ============================================================ */
+
+/* Flash saat digit berubah */
+@keyframes cd-flash-anim {
+  0%   { transform: scale(1); opacity: 1; }
+  30%  { transform: scale(1.08); opacity: 0.75; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.cd-flash {
+  animation: cd-flash-anim 0.3s ease;
+}
+
+/* Merah + pulse di 60 detik terakhir */
+@keyframes cd-pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239,68,68,0); background-color: rgba(255,255,255,0.15); }
+  50%       { box-shadow: 0 0 0 8px rgba(239,68,68,0.25); background-color: rgba(239,68,68,0.35); }
+}
+
+.cd-urgent {
+  color: #fca5a5 !important;
+  border-color: rgba(239,68,68,0.5) !important;
+  animation: cd-pulse-red 1s ease infinite;
+}
+
+/* Shake bonus box saat expired */
+@keyframes cd-shake-anim {
+  0%, 100% { transform: translateX(0); }
+  15%       { transform: translateX(-6px); }
+  30%       { transform: translateX(6px); }
+  45%       { transform: translateX(-4px); }
+  60%       { transform: translateX(4px); }
+  75%       { transform: translateX(-2px); }
+  90%       { transform: translateX(2px); }
+}
+
+.cd-shake {
+  animation: cd-shake-anim 0.6s ease 0.1s both;
+}
+
+/* ============================================================
+   Floating WhatsApp Button
+   ============================================================ */
+
+.wa-float-btn {
+  position: fixed;
+  bottom: 28px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.45), 0 2px 8px rgba(0,0,0,0.12);
+  text-decoration: none;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  cursor: pointer;
+  outline: none;
+}
+
+.wa-float-btn:hover {
+  transform: scale(1.12) translateY(-3px);
+  box-shadow: 0 14px 35px rgba(37, 211, 102, 0.55), 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.wa-float-btn:active {
+  transform: scale(0.96);
+}
+
+.wa-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Tooltip */
+.wa-tooltip {
+  position: absolute;
+  right: 72px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 8px 14px;
+  border-radius: 10px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+}
+
+/* Arrow on tooltip */
+.wa-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -6px;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-left-color: #1a1a1a;
+  border-right: none;
+}
+
+.wa-float-btn:hover .wa-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Pulse ring */
+.wa-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(37, 211, 102, 0.4);
+  animation: wa-pulse-anim 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes wa-pulse-anim {
+  0%   { transform: scale(1);   opacity: 0.7; }
+  70%  { transform: scale(1.6); opacity: 0; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Hide tooltip on mobile to avoid layout issues */
+@media (max-width: 640px) {
+  .wa-float-btn {
+    bottom: 20px;
+    right: 16px;
+    width: 54px;
+    height: 54px;
+  }
+  .wa-icon {
+    width: 54px;
+    height: 54px;
+  }
+  .wa-tooltip {
+    display: none;
+  }
+}
+
+/* ============================================================
+   Social Proof / FOMO Popup
+   ============================================================ */
+
+.sp-popup {
+  position: fixed;
+  bottom: 28px;
+  left: 20px;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 12px 14px 12px 12px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.12), 0 2px 8px rgba(0,0,0,0.06);
+  border: 1px solid rgba(0,0,0,0.06);
+  max-width: 300px;
+  width: calc(100vw - 40px);
+  font-family: 'Inter', sans-serif;
+  /* Hidden by default */
+  transform: translateX(calc(-100% - 20px));
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.sp-popup.sp-show {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Avatar circle */
+.sp-avatar {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #FF6B35;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+  transition: background 0.3s ease;
+}
+
+/* Content */
+.sp-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.sp-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0 0 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sp-msg {
+  font-size: 12px;
+  color: #374151;
+  margin: 0 0 3px;
+  line-height: 1.4;
+}
+
+.sp-time {
+  font-size: 10px;
+  color: #9CA3AF;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.sp-time::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  background: #25D366;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Close button */
+.sp-close {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #9CA3AF;
+  font-size: 18px;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 4px;
+  transition: color 0.2s, background 0.2s;
+  font-family: inherit;
+}
+
+.sp-close:hover {
+  color: #374151;
+  background: #f3f4f6;
+}
+
+@media (max-width: 640px) {
+  .sp-popup {
+    bottom: 20px;
+    left: 12px;
+    max-width: calc(100vw - 90px); /* jangan nabrak tombol WA */
+  }
+}
